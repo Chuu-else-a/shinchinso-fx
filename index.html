@@ -213,7 +213,7 @@ tr.win td:first-child{color:var(--peach);font-weight:700}
     <h2>신친소 1기 기록 입력</h2>
     <p class="note" style="font-size:15px">여기 적은 내용은 참가자 화면 맨 위에 흐르는 배너로 보여요.</p>
     <div class="prize">
-      <div class="card"><div class="lbl">실제 종가 (2026.12.17 15:30)</div>
+      <div class="card"><div class="lbl">실제 종가 (2026.12.18 15:30)</div>
         <input id="g1actual" inputmode="decimal" placeholder="예: 1,402.30"></div>
       <div class="card"><div class="lbl">1st Prize</div>
         <input id="g1winner" placeholder="1등 이름 (비우면 오차로 자동)"><div class="note" id="g1auto" style="margin-top:6px"></div></div>
@@ -330,7 +330,7 @@ function drawMarquee(){
   const has=rows.length||S.g1actual!=null||w;
   $('mq').hidden=S.admin||!has;
   if(!has||S.admin)return;
-  const items=['<span class="mq-item"><span class="tag">신친소 1기</span><b>2026.12.17 15:30 종가 '+(S.g1actual!=null?fmt(S.g1actual)+'원':'발표 전')+'</b></span>'];
+  const items=['<span class="mq-item"><span class="tag">신친소 1기</span><b>2026.12.18 15:30 종가 '+(S.g1actual!=null?fmt(S.g1actual)+'원':'발표 전')+'</b></span>'];
   if(w)items.push(`<span class="mq-item"><span class="win">1st Prize</span><b>${esc(w)}</b></span>`);
   rows.forEach(e=>items.push(`<span class="mq-item">${esc(e.name)} ${fmt(e.rate)}${e.diff!=null?` <span style="opacity:.65">(오차 ${fmt(e.diff)})</span>`:''}${e.note?` · ${esc(e.note)}`:''}</span>`));
   if(S.g1memo)items.push(`<span class="mq-item">${esc(S.g1memo)}</span>`);
